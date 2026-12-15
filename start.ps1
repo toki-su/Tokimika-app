@@ -12,9 +12,13 @@ function Compose { docker compose --profile app @args; if ($LASTEXITCODE -ne 0) 
 if ($Action -eq "stop")  { Compose down; exit 0 }
 if ($Action -eq "reset") { Compose down -v; Remove-Item .env -ErrorAction SilentlyContinue; Write-Host "База и .env удалены."; exit 0 }
 
-if (-not (Get-Command docker -ErrorAction SilentlyContinue)) { Write-Error "Нужен Docker Desktop: https://docs.docker.com/desktop/"; exit 1 }
+if (-not (Get-Command docker -ErrorAction SilentlyContinue)) { Write-Host "Нужен Docker Desktop: https://docs.docker.com/desktop/" -ForegroundColor Red; exit 1 }
+# Windows PowerShell 5.1 turns redirected native stderr into errors; with "Stop" that would throw here.
+$ErrorActionPreference = "Continue"
 docker info *> $null
-if ($LASTEXITCODE -ne 0) { Write-Error "Docker Desktop не запущен. Запустите его и повторите."; exit 1 }
+$dockerRunning = ($LASTEXITCODE -eq 0)
+$ErrorActionPreference = "Stop"
+if (-not $dockerRunning) { Write-Host "Docker Desktop не запущен. Откройте его, дождитесь статуса Engine running и повторите." -ForegroundColor Red; exit 1 }
 
 function RandomHex([int]$bytes) {
   $buf = New-Object byte[] $bytes
