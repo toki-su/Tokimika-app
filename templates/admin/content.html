@@ -1,0 +1,32 @@
+{% extends "admin/base.html" %}
+{% block title %}Контент{% endblock %}
+{% block content %}
+<div class="admin-head"><div><h1>Контент</h1><p class="muted small">Публикации доступны в JSON: <code>/api/content</code> и <code>/api/content/&lt;slug&gt;</code></p></div></div>
+<div class="admin-grid">
+  <section class="card">
+    <h2>Записи</h2>
+    {% if items.is_empty() %}<p class="empty">Пока нет ни одной записи.</p>{% else %}
+    <table class="data-table">
+      <thead><tr><th>Заголовок</th><th>Статус</th><th></th></tr></thead>
+      <tbody>{% for c in items %}<tr>
+        <td>{{ c.title }}<br><small class="muted">/{{ c.slug }} · {{ c.created }}{% if let Some(a) = c.author %} · {{ a }}{% endif %}</small></td>
+        <td>{% if c.published %}<span class="badge ok">опубликовано</span>{% else %}<span class="badge">черновик</span>{% endif %}</td>
+        <td><form class="inline-form" method="post" action="/admin/content/{{ c.id }}/publish">
+          <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="published" value="{% if c.published %}false{% else %}true{% endif %}">
+          <button class="button small ghost" type="submit">{% if c.published %}Снять{% else %}Опубликовать{% endif %}</button></form></td>
+      </tr>{% endfor %}</tbody>
+    </table>{% endif %}
+  </section>
+  <section class="card">
+    <h2>Новая запись</h2>
+    {% if let Some(message) = error %}<p class="notice error" role="alert">{{ message }}</p>{% endif %}
+    <form class="stack-form" method="post" action="/admin/content">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <label class="field">Заголовок<input type="text" name="title" required maxlength="200"></label>
+      <label class="field">Адрес (slug)<input type="text" name="slug" required maxlength="80" pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="first-post"></label>
+      <label class="field">Текст<textarea name="body" maxlength="20000"></textarea></label>
+      <button class="button small" type="submit">Сохранить черновик</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

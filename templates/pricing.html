@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Тарифы — Tomika Korea{% endblock %}
+{% block description %}Тарифы Tomika Korea: Free, Pro и Lifetime.{% endblock %}
+{% block content %}
+<div class="pricing">
+  <header class="page-head">
+    <h1>Выбери свой темп</h1>
+    <p>Всё, что расширение умеет сегодня, доступно бесплатно. Pro и Lifetime поддерживают разработку и откроют облачные функции, когда они появятся.</p>
+  </header>
+  {% if let Some(message) = notice %}<p class="notice warn" role="status">{{ message }}</p>{% endif %}
+
+  <div class="billing">
+    <div class="billing-switch" role="radiogroup" aria-label="Период оплаты Pro">
+      <input type="radio" name="billing" id="billing-month" value="month" checked>
+      <label for="billing-month">Месяц</label>
+      <input type="radio" name="billing" id="billing-year" value="year">
+      <label for="billing-year">Год{% if yearly_saving > 0 %}<span class="save">−{{ yearly_saving }}%</span>{% endif %}</label>
+    </div>
+  </div>
+
+  <div class="plans">
+    <article class="plan">
+      <h2>{{ free.name }}</h2>
+      <p class="lede">Карточки при наведении, разбор, словарь и повторения — без ограничений.</p>
+      <div class="price"><strong>{{ free.price }}</strong><span>навсегда</span></div>
+      <p class="price-note">Без регистрации и карты</p>
+      {% if free.current %}
+        <span class="button secondary" aria-disabled="true">Ваш тариф</span>
+      {% else %}
+        <a class="button secondary" href="/static/tomika-korea-landing.html#install">Установить бесплатно</a>
+      {% endif %}
+      <ul>
+        {% for row in rows %}<li class="{% if !row.free.yes %}off{% endif %}"><span class="mark" aria-hidden="true">{{ row.free.icon }}</span><span>{{ row.label }}{% if !row.free.note.is_empty() %} <span class="note">· {{ row.free.note }}</span>{% endif %}{% if row.free.yes && row.soon %}<span class="soon">скоро</span>{% endif %}{% if !row.free.yes %}<span class="sr-only"> — нет</span>{% endif %}</span></li>
+        {% endfor %}
+      </ul>
+    </article>
+
+    <article class="plan featured" aria-label="Pro — рекомендуем">
+      <span class="ribbon">Рекомендуем</span>
+      <h2>Pro</h2>
+      <p class="lede">Для тех, кто занимается каждый день и хочет поддержать проект.</p>
+      {% if let Some(p) = pro_month %}
+      <div class="when-month">
+        <div class="price"><strong>{{ p.price }}</strong><span>в месяц</span></div>
+        <p class="price-note">Отмена в любой момент</p>
+        {% include "plan_cta.html" %}
+      </div>
+      {% endif %}
+      {% if let Some(p) = pro_year %}
+      <div class="when-year">
+        <div class="price"><strong>{{ p.price }}</strong><span>в год</span></div>
+        <p class="price-note">{{ p.note }}</p>
+        {% include "plan_cta.html" %}
+      </div>
+      {% endif %}
+      <ul>
+        {% for row in rows %}<li class="{% if !row.pro.yes %}off{% endif %}"><span class="mark" aria-hidden="true">{{ row.pro.icon }}</span><span>{{ row.label }}{% if !row.pro.note.is_empty() %} <span class="note">· {{ row.pro.note }}</span>{% endif %}{% if row.pro.yes && row.soon %}<span class="soon">скоро</span>{% endif %}{% if !row.pro.yes %}<span class="sr-only"> — нет</span>{% endif %}</span></li>
+        {% endfor %}
+      </ul>
+    </article>
+
+    {% if let Some(p) = lifetime %}
+    <article class="plan">
+      <h2>{{ p.name }}</h2>
+      <p class="lede">Всё из Pro навсегда — одна оплата без подписки.</p>
+      <div class="price"><strong>{{ p.price }}</strong><span>разово</span></div>
+      <p class="price-note">{{ p.note }}</p>
+      {% include "plan_cta.html" %}
+      <ul>
+        {% for row in rows %}<li class="{% if !row.lifetime.yes %}off{% endif %}"><span class="mark" aria-hidden="true">{{ row.lifetime.icon }}</span><span>{{ row.label }}{% if !row.lifetime.note.is_empty() %} <span class="note">· {{ row.lifetime.note }}</span>{% endif %}{% if row.lifetime.yes && row.soon %}<span class="soon">скоро</span>{% endif %}{% if !row.lifetime.yes %}<span class="sr-only"> — нет</span>{% endif %}</span></li>
+        {% endfor %}
+      </ul>
+    </article>
+    {% endif %}
+  </div>
+  <p class="pricing-note">Цены в рублях, включая налоги, если они применимы. Оплата через Stripe — данные карты Tomika не видит. Функции с пометкой «скоро» ещё не вышли и появятся у подписчиков без доплаты.</p>
+
+  <section class="compare" aria-labelledby="compare-title">
+    <h2 id="compare-title">Сравнение тарифов</h2>
+    <div class="table-wrap">
+      <table class="compare-table">
+        <thead><tr><th scope="col">Возможность</th><th scope="col" class="cell">Free</th><th scope="col" class="cell">Pro</th><th scope="col" class="cell">Lifetime</th></tr></thead>
+        <tbody>
+          {% for row in rows %}
+          <tr>
+            <th scope="row">{{ row.label }}{% if row.soon %}<span class="soon">скоро</span>{% endif %}</th>
+            <td class="cell {% if row.free.yes %}yes{% else %}no{% endif %}">{{ row.free.symbol }}</td>
+            <td class="cell {% if row.pro.yes %}yes{% else %}no{% endif %}">{{ row.pro.symbol }}</td>
+            <td class="cell {% if row.lifetime.yes %}yes{% else %}no{% endif %}">{{ row.lifetime.symbol }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-title">
+    <div>
+      <h2 id="faq-title">Вопросы об оплате</h2>
+      <p class="muted">Если чего-то не нашли — напишите нам со страницы контактов.</p>
+    </div>
+    <div class="faq-list">
+      <details><summary>Что останется бесплатным?</summary><p>Всё, что есть в расширении сейчас: карточки при наведении, разбор морфологии, словарь, подсветка, повторения FSRS, экспорт в Anki и резервные копии. Эти функции работают локально и не требуют аккаунта.</p></details>
+      <details><summary>Как отменить подписку?</summary><p>В аккаунте нажмите «Управлять подпиской» — откроется портал Stripe. После отмены Pro действует до конца оплаченного периода.</p></details>
+      <details><summary>Чем отличаются месяц, год и Lifetime?</summary><p>Возможности одинаковые. Год дешевле, чем 12 месяцев по отдельности. Lifetime — одна оплата без продления.</p></details>
+      <details><summary>Какие способы оплаты принимаются?</summary><p>Платёж проводит Stripe Checkout: банковские карты и другие способы, которые Stripe предложит для вашей страны. Tomika не хранит данные карты.</p></details>
+      <details><summary>Мои карточки попадут на сервер?</summary><p>Нет. Карточки, известные слова и история повторений хранятся в браузере. Аккаунт нужен только для оплаты.</p></details>
+    </div>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH months AS (\n               SELECT m, LEAST(m + interval '1 month', now()) AS at\n               FROM generate_series(date_trunc('month', now()) - interval '11 months', date_trunc('month', now()), interval '1 month') AS m\n           )\n           SELECT to_char(m, 'YYYY-MM') AS \"month!\",\n                  COALESCE((\n                      SELECT sum(CASE p.interval WHEN 'month' THEN p.price_kopecks ELSE p.price_kopecks / 12 END)\n                      FROM subscriptions s JOIN plans p ON p.id = s.plan_id\n                      WHERE p.interval IN ('month', 'year')\n                        AND s.status NOT IN ('incomplete', 'incomplete_expired', 'trialing')\n                        AND s.created_at < months.at\n                        AND (s.canceled_at IS NULL OR s.canceled_at >= months.at)\n                  ), 0)::bigint AS \"mrr_kopecks!\"\n           FROM months ORDER BY m",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "month!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "mrr_kopecks!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "dccb3041a1b1c8d92c8f7da0a49663fb976eb2fd2a94a4e08419e2bea8b69802"
+}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{% if register %}Регистрация{% else %}Вход{% endif %} — Tomika Korea{% endblock %}
+{% block content %}
+<div class="auth">
+  <section class="auth-aside">
+    <h1>{% if register %}Создайте аккаунт{% else %}С возвращением{% endif %}</h1>
+    <p>Аккаунт нужен для оплаты Pro и Lifetime. Карточки и словарь по-прежнему живут в вашем браузере.</p>
+    <p class="auth-word" lang="ko">다시 만나요<small>«До новой встречи»</small></p>
+  </section>
+  <section class="auth-card" aria-label="{% if register %}Регистрация{% else %}Вход{% endif %}">
+    <nav class="tabs" aria-label="Вход или регистрация">
+      <a href="/login{{ next_query }}"{% if !register %} aria-current="page"{% endif %}>Вход</a>
+      <a href="/register{{ next_query }}"{% if register %} aria-current="page"{% endif %}>Регистрация</a>
+    </nav>
+    {% if let Some(message) = error %}<p class="notice error" role="alert">{{ message }}</p>{% endif %}
+    <form method="post" action="{% if register %}/register{% else %}/login{% endif %}">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <input type="hidden" name="next" value="{{ next }}">
+      <label class="field">Email
+        <input type="email" name="email" value="{{ email }}" autocomplete="email" required maxlength="254">
+      </label>
+      <label class="field">Пароль
+        <input type="password" name="password" autocomplete="{% if register %}new-password{% else %}current-password{% endif %}" required minlength="{% if register %}8{% else %}1{% endif %}" maxlength="128">
+      </label>
+      {% if register %}<p class="muted small">Не короче 8 символов.</p>{% endif %}
+      <button class="button full" type="submit">{% if register %}Создать аккаунт{% else %}Войти{% endif %}</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

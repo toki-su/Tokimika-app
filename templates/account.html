@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Аккаунт — Tomika Korea{% endblock %}
+{% block content %}
+<header class="admin-head">
+  <div>
+    <h1 class="account-title">Аккаунт</h1>
+    <p class="muted">{{ email }}{% if role != "MEMBER" %} · {{ role }}{% endif %}</p>
+  </div>
+  <form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="button ghost small" type="submit">Выйти</button></form>
+</header>
+{% if checkout_success %}<p class="notice ok flash" role="status">Оплата принята. Тариф обновится, как только Stripe подтвердит платёж — обычно за несколько секунд. Обновите страницу.</p>{% endif %}
+<div class="account">
+  <section class="panel" aria-labelledby="plan-title">
+    <h2 id="plan-title">Тариф</h2>
+    <div class="plan-line"><strong>{{ plan_name }}</strong>{% if let Some(s) = status %}<span class="badge {{ status_class }}">{{ s }}</span>{% endif %}</div>
+    <dl class="facts">
+      {% if let Some(date) = period_end %}<dt>{{ period_label }}</dt><dd>{{ date }}</dd>{% endif %}
+      <dt>С нами с</dt><dd>{{ member_since }}</dd>
+    </dl>
+    {% if can_manage %}
+      <form method="post" action="/api/stripe/portal"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="button" type="submit">Управлять подпиской</button></form>
+      <p class="muted small after-button">Откроется портал Stripe: способ оплаты, счета, отмена.</p>
+    {% else %}
+      <a class="button" href="/pricing">Выбрать тариф</a>
+    {% endif %}
+  </section>
+  <section class="panel" aria-labelledby="usage-title">
+    <h2 id="usage-title">Использование</h2>
+    <p class="muted">Карточки, известные слова и история повторений хранятся в расширении, в вашем браузере, и не передаются на сервер. Поэтому их количество здесь не показывается.</p>
+    <p class="small">Статистика — в учебном кабинете расширения: значок Tomika → «Главная».</p>
+  </section>
+  <section class="panel span-2" aria-labelledby="payments-title">
+    <h2 id="payments-title">История платежей</h2>
+    {% if payments.is_empty() %}
+      <p class="empty">Платежей пока нет.</p>
+    {% else %}
+      <div class="table-card"><table class="data-table">
+        <thead><tr><th>Дата</th><th>Тариф</th><th class="num">Сумма</th><th>Статус</th></tr></thead>
+        <tbody>{% for p in payments %}<tr><td>{{ p.date }}</td><td>{{ p.plan }}</td><td class="num">{{ p.amount }}</td><td><span class="badge {{ p.class }}">{{ p.status }}</span></td></tr>{% endfor %}</tbody>
+      </table></div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

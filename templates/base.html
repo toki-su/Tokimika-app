@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1e8">
+  <title>{% block title %}Tomika Korea{% endblock %}</title>
+  <meta name="description" content="{% block description %}Tomika Korea — корейский в субтитрах и на сайтах.{% endblock %}">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="/" aria-label="Tomika Korea — на главную"><span>Tomika</span><i class="brand-mark" aria-hidden="true"></i></a>
+      <nav class="nav-links" aria-label="Разделы">
+        <a href="/#features">Возможности</a>
+        <a href="/pricing"{% if nav.active == "pricing" %} aria-current="page"{% endif %}>Тарифы</a>
+        <a href="/#faq">Вопросы</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Сменить тему">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.8 8.8 0 1 0 20.2 15.1Z"/></svg>
+        </button>
+        {% if let Some(email) = nav.user_email %}
+          {% if nav.is_admin %}<a class="button small ghost" href="/admin">Админка</a>{% endif %}
+          <a class="button small secondary" href="/account" title="{{ email }}">Аккаунт</a>
+        {% else %}
+          <a class="button small secondary" href="/login">Войти</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+  <main class="page" id="main">
+    <div class="container">
+{% block content %}{% endblock %}
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <span>© Tomika Korea</span>
+      <nav aria-label="Документы">
+        <a href="/static/privacy.html">Конфиденциальность</a>
+        <a href="/static/terms.html">Условия</a>
+        <a href="/static/contacts.html">Контакты</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

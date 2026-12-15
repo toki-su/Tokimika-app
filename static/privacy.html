@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Политика конфиденциальности — Tomika Korea</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" defer></script>
+  <style>.legal { max-width: 760px; margin: 0 auto; } .legal h1 { font-size: clamp(34px, 5vw, 50px); margin-bottom: 8px; } .legal h2 { font-size: 22px; margin: 34px 0 10px; } .legal p, .legal li { color: var(--ink); } .legal ul { padding-left: 20px; } .legal li { margin-bottom: 6px; } .todo { padding: 2px 8px; border-radius: 6px; background: var(--warn-soft); color: var(--warn); font-weight: 700; }</style>
+</head>
+<body>
+  <header class="topbar"><div class="container nav">
+    <a class="brand" href="/"><span>Tomika</span><i class="brand-mark" aria-hidden="true"></i></a>
+    <nav class="nav-links" aria-label="Разделы"><a href="/#features">Возможности</a><a href="/pricing">Тарифы</a><a href="/#faq">Вопросы</a></nav>
+    <div class="nav-actions"><button class="icon-button" type="button" data-theme-toggle aria-label="Сменить тему"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.8 8.8 0 1 0 20.2 15.1Z"/></svg></button><a class="button small secondary" href="/login">Войти</a></div>
+  </div></header>
+  <main class="page"><div class="container"><article class="legal">
+    <h1>Политика конфиденциальности</h1>
+    <p class="muted">Редакция от 6 декабря 2026 г.</p>
+    <p>Здесь описано, какие данные обрабатывают расширение Tomika Korea и сайт с личным кабинетом, зачем и где они хранятся. Оператор данных — <span class="todo">[укажите владельца сервиса: ФИО или название организации, адрес]</span>.</p>
+
+    <h2>Расширение для браузера</h2>
+    <ul>
+      <li>Карточки, известные слова, история повторений, статистика и настройки хранятся только в браузере (<code>chrome.storage.local</code>) и на сервер Tomika не передаются.</li>
+      <li>Слово, которого нет во встроенном словаре, отправляется в словарь Naver — если вы не отключили это в настройках.</li>
+      <li>Предложение отправляется в Papago (NAVER Cloud) только после нажатия «Перевести», вместе с вашими ключами API.</li>
+      <li>Расширение не использует аналитику и не собирает историю просмотров.</li>
+    </ul>
+
+    <h2>Сайт и аккаунт</h2>
+    <ul>
+      <li><b>Аккаунт:</b> email и хеш пароля (argon2). Сам пароль не хранится.</li>
+      <li><b>Сессия:</b> зашифрованная cookie <code>tomika_session</code> и запись сессии в нашей базе. Действует 14 дней после последнего визита.</li>
+      <li><b>Список ожидания:</b> email и отметка, откуда вы подписались. Используется только для письма о выходе в Chrome Web Store.</li>
+      <li><b>Оплата:</b> платежи обрабатывает Stripe. Мы храним идентификатор покупателя Stripe, тариф, статус подписки, суммы и даты платежей. Данные карты получает только Stripe.</li>
+      <li><b>Служебные журналы:</b> адрес запроса, время, код ответа и идентификатор запроса — для защиты от злоупотреблений и поиска ошибок. Срок хранения: <span class="todo">[укажите срок]</span>.</li>
+    </ul>
+
+    <h2>Кому передаются данные</h2>
+    <ul>
+      <li>Stripe — для приёма платежей и управления подпиской.</li>
+      <li>Почтовый провайдер — для отправки служебных писем.</li>
+      <li>Naver и Papago — только из расширения и только как описано выше.</li>
+    </ul>
+    <p>Мы не продаём данные и не используем рекламные трекеры.</p>
+
+    <h2>Ваши права</h2>
+    <p>Вы можете запросить копию данных, их исправление или удаление аккаунта, написав по адресу со страницы <a href="/static/contacts.html">контактов</a>. Данные расширения удаляются в его настройках: «Конфиденциальность» → «Удалить все данные».</p>
+  </article></div></main>
+  <footer class="site-footer"><div class="container"><span>© Tomika Korea</span><nav aria-label="Документы"><a href="/static/privacy.html">Конфиденциальность</a><a href="/static/terms.html">Условия</a><a href="/static/contacts.html">Контакты</a></nav></div></footer>
+</body>
+</html>

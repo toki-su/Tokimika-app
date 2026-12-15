@@ -1,0 +1,49 @@
+[package]
+name = "tomika-backend"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.83"
+publish = false
+default-run = "tomika-backend"
+
+[dependencies]
+anyhow = "1"
+argon2 = { version = "0.5", features = ["std"] }
+askama = { version = "0.12", default-features = false, features = ["urlencode"] }
+async-stripe = { version = "0.41", default-features = false, features = ["runtime-tokio-hyper-rustls", "checkout", "billing", "connect", "webhook-events"] }
+async-trait = "0.1"
+axum = { version = "0.8", features = ["macros"] }
+axum-login = "0.17"
+base64 = "0.22"
+dotenvy = "0.15"
+figment = { version = "0.10", features = ["env", "toml"] }
+lettre = { version = "0.11", default-features = false, features = ["builder", "smtp-transport", "tokio1", "tokio1-rustls-tls", "hostname"] }
+rand = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "tls-rustls", "postgres", "macros", "migrate", "uuid", "chrono", "json"] }
+subtle = "2"
+thiserror = "2"
+time = { version = "0.3", features = ["serde", "formatting", "macros"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "net"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["fs", "compression-gzip", "compression-br", "trace", "cors", "request-id", "util", "set-header", "limit"] }
+tower-sessions = { version = "0.14", features = ["private"] }
+tower-sessions-sqlx-store = { version = "0.15", features = ["postgres"] }
+tower_governor = "0.7"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+validator = { version = "0.20", features = ["derive"] }
+
+[dev-dependencies]
+hmac = "0.12"
+sha2 = "0.10"
+hex = "0.4"
+http-body-util = "0.1"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+opt-level = 3

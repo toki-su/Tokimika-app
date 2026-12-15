@@ -1,0 +1,56 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT\n             (SELECT COALESCE(sum(CASE p.interval WHEN 'month' THEN p.price_kopecks WHEN 'year' THEN p.price_kopecks / 12 ELSE 0 END), 0)\n                FROM subscriptions s JOIN plans p ON p.id = s.plan_id\n                WHERE s.status IN ('active', 'past_due') AND p.interval IN ('month', 'year'))::bigint AS \"mrr!\",\n             (SELECT count(*) FROM subscriptions s JOIN plans p ON p.id = s.plan_id\n                WHERE s.status IN ('active', 'trialing') AND p.interval IN ('month', 'year')) AS \"active!\",\n             (SELECT count(*) FROM subscriptions s JOIN plans p ON p.id = s.plan_id\n                WHERE s.status = 'active' AND p.interval = 'once') AS \"lifetime!\",\n             (SELECT count(*) FROM users WHERE created_at >= now() - interval '30 days') AS \"new_users!\",\n             (SELECT count(*) FROM subscriptions s JOIN plans p ON p.id = s.plan_id\n                WHERE p.interval IN ('month', 'year') AND s.status NOT IN ('incomplete', 'incomplete_expired')\n                  AND s.created_at < now() - interval '30 days'\n                  AND (s.canceled_at IS NULL OR s.canceled_at >= now() - interval '30 days')) AS \"base!\",\n             (SELECT count(*) FROM subscriptions s JOIN plans p ON p.id = s.plan_id\n                WHERE p.interval IN ('month', 'year') AND s.created_at < now() - interval '30 days'\n                  AND s.canceled_at >= now() - interval '30 days') AS \"lost!\",\n             (SELECT count(*) FROM waitlist) AS \"waitlist!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "mrr!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "active!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "lifetime!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "new_users!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 4,
+        "name": "base!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 5,
+        "name": "lost!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 6,
+        "name": "waitlist!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "a60f00f4ad828f9720ba876d7451e949ec0398c60f4dddb4d66af983c62de30e"
+}

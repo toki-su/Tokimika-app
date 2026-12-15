@@ -1,0 +1,28 @@
+{% extends "admin/base.html" %}
+{% block title %}Обзор{% endblock %}
+{% block content %}
+<div class="admin-head"><div><h1>Обзор</h1><p class="muted small">Данные из базы на {{ generated_at }}</p></div></div>
+<section class="kpis" aria-label="Ключевые показатели">
+  <div class="kpi"><span>MRR</span><strong>{{ mrr }}</strong><small>годовые подписки ÷ 12; без пробных и Lifetime</small></div>
+  <div class="kpi"><span>Активные подписки</span><strong>{{ active }}</strong><small>+ {{ lifetime }} Lifetime</small></div>
+  <div class="kpi"><span>Новые пользователи, 30 дней</span><strong>{{ new_users }}</strong><small>в списке ожидания: {{ waitlist }}</small></div>
+  <div class="kpi"><span>Отток, 30 дней</span><strong>{{ churn }}</strong><small>{{ churn_note }}</small></div>
+</section>
+<div class="admin-grid">
+  <section class="card chart" aria-labelledby="mrr-title">
+    <h2 id="mrr-title">MRR за 12 месяцев <small>по датам начала и отмены подписок</small></h2>
+    {{ mrr_svg|safe }}
+    <details class="small"><summary class="muted">Таблица</summary>
+      <table class="data-table"><thead><tr><th>Месяц</th><th class="num">MRR</th></tr></thead>
+      <tbody>{% for p in mrr_rows %}<tr><td>{{ p.0 }}</td><td class="num">{{ p.1 }}</td></tr>{% endfor %}</tbody></table>
+    </details>
+  </section>
+  <section class="card" aria-labelledby="pay-title">
+    <h2 id="pay-title">Последние платежи <small><a href="/admin/payments">все</a></small></h2>
+    {% if payments.is_empty() %}<p class="empty">Платежей пока нет.</p>{% else %}
+    <table class="data-table"><tbody>
+      {% for p in payments %}<tr><td>{{ p.email }}<br><small class="muted">{{ p.date }}</small></td><td class="num">{{ p.amount }}<br><span class="badge {{ p.class }}">{{ p.status }}</span></td></tr>{% endfor %}
+    </tbody></table>{% endif %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,7 @@
+<div class="pager">
+  <span>{{ pager.summary }}</span>
+  <nav aria-label="Страницы">
+    {% if let Some(href) = pager.prev %}<a class="button small ghost" href="{{ href }}">← Назад</a>{% endif %}
+    {% if let Some(href) = pager.next %}<a class="button small ghost" href="{{ href }}">Вперёд →</a>{% endif %}
+  </nav>
+</div>

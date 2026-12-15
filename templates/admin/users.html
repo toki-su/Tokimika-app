@@ -1,0 +1,59 @@
+{% extends "admin/base.html" %}
+{% block title %}Пользователи{% endblock %}
+{% block content %}
+<div class="admin-head"><div><h1>Пользователи</h1><p class="muted small">Всего найдено: {{ total }}</p></div></div>
+<form class="filters" method="get" action="/admin/users">
+  <label>Email<input type="search" name="q" value="{{ q }}" placeholder="часть адреса"></label>
+  <label>Роль<select name="role">
+    <option value="">все</option>
+    {% for r in roles %}<option value="{{ r }}"{% if role.as_str() == r.as_str() %} selected{% endif %}>{{ r }}</option>{% endfor %}
+  </select></label>
+  <label>Статус<select name="status">
+    <option value="">все</option>
+    <option value="active"{% if status == "active" %} selected{% endif %}>активные</option>
+    <option value="blocked"{% if status == "blocked" %} selected{% endif %}>заблокированные</option>
+  </select></label>
+  <label>Тариф<select name="plan">
+    <option value="">все</option>
+    <option value="free"{% if plan == "free" %} selected{% endif %}>Free</option>
+    {% for p in plans %}<option value="{{ p.0 }}"{% if plan.as_str() == p.0.as_str() %} selected{% endif %}>{{ p.1 }}</option>{% endfor %}
+  </select></label>
+  <button class="button small secondary" type="submit">Применить</button>
+</form>
+<div class="table-card">
+<table class="data-table">
+  <thead><tr><th>Email</th><th>Тариф</th><th>Статус</th><th>Регистрация</th><th>Роль</th><th>Действия</th></tr></thead>
+  <tbody>
+  {% for u in users %}
+    <tr>
+      <td>{{ u.email }}{% if u.is_self %} <span class="badge coral">вы</span>{% endif %}</td>
+      <td>{{ u.plan }}{% if let Some(s) = u.sub_status %}<br><small class="muted">{{ s }}</small>{% endif %}</td>
+      <td>{% if u.blocked %}<span class="badge danger">заблокирован</span>{% else %}<span class="badge ok">активен</span>{% endif %}</td>
+      <td>{{ u.created }}</td>
+      <td>
+        {% if can_change_roles && !u.is_self %}
+        <form class="inline-form" method="post" action="/admin/users/{{ u.id }}/role" data-confirm="Сменить роль {{ u.email }}?">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <label class="sr-only" for="role-{{ u.id }}">Роль</label>
+          <select id="role-{{ u.id }}" name="role">{% for r in roles %}<option value="{{ r }}"{% if u.role.as_str() == r.as_str() %} selected{% endif %}>{{ r }}</option>{% endfor %}</select>
+          <button class="button small ghost" type="submit">Сохранить</button>
+        </form>
+        {% else %}{{ u.role }}{% endif %}
+      </td>
+      <td>
+        {% if u.can_block %}
+        <form class="inline-form" method="post" action="/admin/users/{{ u.id }}/block"{% if !u.blocked %} data-confirm="Заблокировать {{ u.email }}? Пользователь сразу выйдет из аккаунта."{% endif %}>
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <input type="hidden" name="blocked" value="{% if u.blocked %}false{% else %}true{% endif %}">
+          <button class="button small {% if u.blocked %}ghost{% else %}danger{% endif %}" type="submit">{% if u.blocked %}Разблокировать{% else %}Заблокировать{% endif %}</button>
+        </form>
+        {% else %}<span class="muted small">—</span>{% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  {% if users.is_empty() %}<tr><td colspan="6"><p class="empty">Никого не нашли. Измените фильтры.</p></td></tr>{% endif %}
+  </tbody>
+</table>
+</div>
+{% include "admin/pager.html" %}
+{% endblock %}

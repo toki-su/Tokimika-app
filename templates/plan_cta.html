@@ -1,0 +1,12 @@
+{% if p.current %}
+  <span class="button secondary" aria-disabled="true">Ваш тариф</span>
+{% else if p.buyable %}
+  <form method="post" action="/api/stripe/checkout">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="price_id" value="{{ p.price_id }}">
+    <input type="hidden" name="mode" value="{{ p.mode }}">
+    <button class="button" type="submit">{{ p.cta }}</button>
+  </form>
+{% else %}
+  <span class="button" aria-disabled="true" title="Оплата ещё не подключена на сервере">Оплата скоро</span>
+{% endif %}

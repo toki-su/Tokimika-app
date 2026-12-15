@@ -1,0 +1,25 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT count(*) AS \"n!\"\n           FROM users u\n           LEFT JOIN LATERAL (\n               SELECT s.status, s.plan_id FROM subscriptions s WHERE s.user_id = u.id\n               ORDER BY (s.status IN ('active', 'trialing', 'past_due')) DESC, s.created_at DESC LIMIT 1\n           ) s ON true\n           WHERE ($1::text IS NULL OR u.email LIKE $1)\n             AND ($2::text IS NULL OR u.role = $2)\n             AND ($3::text IS NULL OR ($3 = 'blocked' AND u.blocked_at IS NOT NULL) OR ($3 = 'active' AND u.blocked_at IS NULL))\n             AND ($4::text IS NULL OR ($4 = 'free' AND (s.plan_id IS NULL OR s.status NOT IN ('active', 'trialing', 'past_due')))\n                  OR (s.plan_id = $4 AND s.status IN ('active', 'trialing', 'past_due')))",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "n!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "f2d02fcfc85eb559e197dd76c77b2e82b10268af82557ea5b4a5e3da8f22aa5c"
+}

@@ -1,0 +1,48 @@
+# Local development: PostgreSQL 16 and MailHog (SMTP on 1025, UI on 8025). MinIO only with --profile s3.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: tomika
+      POSTGRES_PASSWORD: tomika
+      POSTGRES_DB: tomika
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tomika"]
+      interval: 5s
+      retries: 10
+
+  mailhog:
+    image: mailhog/mailhog:v1.0.1
+    ports: ["1025:1025", "8025:8025"]
+
+  # Not used by the backend yet; kept for planned cloud backups/uploads.
+  # Off by default: start with `docker compose --profile s3 up -d minio`.
+  # Note: MinIO no longer publishes community images on Docker Hub; replace the image if the pull fails.
+  minio:
+    profiles: ["s3"]
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: tomika
+      MINIO_ROOT_PASSWORD: tomika-secret
+    ports: ["9000:9000", "9001:9001"]
+    volumes: [miniodata:/data]
+
+  # Optional: the backend itself in a container (`docker compose --profile app up`).
+  app:
+    profiles: ["app"]
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://tomika:tomika@postgres:5432/tomika
+      SMTP_URL: smtp://mailhog:1025
+      COOKIE_SECURE: "false"
+    ports: ["3000:3000"]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+volumes:
+  pgdata:
+  miniodata:

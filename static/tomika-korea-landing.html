@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1e8">
+  <meta name="description" content="Tomika Korea помогает понимать корейский в субтитрах и на сайтах: разбирай слова, сохраняй фразы и повторяй их с умом.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tomika Korea — корейский в каждом слове">
+  <meta property="og:description" content="Наводи на слово, понимай контекст, собирай свою коллекцию фраз и возвращайся к ним в нужный момент.">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:image" content="/static/og-image.png">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <title>Tomika Korea — корейский в каждом слове</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f1e8;
+      --surface: #fffdf8;
+      --surface-2: #eee8dd;
+      --ink: #242448;
+      --muted: #77768a;
+      --line: rgba(36, 36, 72, .12);
+      --indigo: #292957;
+      --indigo-2: #38386d;
+      --coral: #ff806f;
+      --coral-dark: #e9685a;
+      --coral-soft: #ffe1d9;
+      --shadow: 0 24px 70px rgba(37, 35, 75, .12);
+      --shadow-sm: 0 12px 30px rgba(37, 35, 75, .08);
+      --radius-xl: 30px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --max: 1160px;
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #17172d;
+      --surface: #22223e;
+      --surface-2: #2b2b4a;
+      --ink: #f5f0e8;
+      --muted: #b0aec1;
+      --line: rgba(244, 239, 230, .13);
+      --indigo: #f5f0e8;
+      --indigo-2: #d7d0e6;
+      --coral: #ff8a79;
+      --coral-dark: #ff9a8b;
+      --coral-soft: rgba(255, 128, 111, .17);
+      --shadow: 0 24px 70px rgba(0, 0, 0, .28);
+      --shadow-sm: 0 12px 30px rgba(0, 0, 0, .2);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Manrope", system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      transition: background .3s ease, color .3s ease;
+    }
+    body, button, a { -webkit-tap-highlight-color: transparent; }
+    button, a { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; }
+    svg { display: block; }
+    .container { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
+    .skip-link { position: absolute; left: 16px; top: -60px; z-index: 99; padding: 10px 14px; background: var(--surface); border-radius: 10px; }
+    .skip-link:focus { top: 12px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(18px);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; font-size: 21px; font-weight: 800; letter-spacing: -.055em; }
+    .brand-mark { width: 13px; height: 13px; position: relative; display: inline-block; transform: rotate(-15deg); }
+    .brand-mark::before, .brand-mark::after { content: ""; position: absolute; border-radius: 4px; background: var(--coral); }
+    .brand-mark::before { width: 8px; height: 13px; left: 0; top: 0; }
+    .brand-mark::after { width: 7px; height: 7px; right: -3px; bottom: -1px; border: 2px solid var(--bg); }
+    .nav-links { display: flex; align-items: center; gap: clamp(16px, 2.5vw, 32px); color: var(--muted); font-size: 13px; font-weight: 700; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--coral-dark); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-button, .menu-button {
+      width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--line);
+      border-radius: 50%; background: var(--surface); cursor: pointer; transition: transform .2s, border-color .2s;
+    }
+    .icon-button:hover, .menu-button:hover { transform: translateY(-2px); border-color: var(--coral); }
+    .icon-button svg { width: 18px; height: 18px; }
+    .menu-button { display: none; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 54px; padding: 0 23px; border: 0; border-radius: 999px;
+      background: var(--coral); color: #2c2342; font-weight: 800; font-size: 14px;
+      box-shadow: 0 9px 20px rgba(255, 128, 111, .22); cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(255, 128, 111, .3); background: #ff917f; }
+    .button:active { transform: translateY(-1px); }
+    .button svg { width: 17px; height: 17px; }
+    .button.small { min-height: 43px; padding-inline: 17px; font-size: 12px; }
+    .button.secondary { background: var(--surface); color: var(--ink); border: 1px solid var(--line); box-shadow: none; }
+    .button.secondary:hover { border-color: var(--coral); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 18px; color: var(--coral-dark); font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 22px; height: 2px; border-radius: 4px; background: var(--coral); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { letter-spacing: -.055em; line-height: 1.08; }
+    h1 { max-width: 620px; margin-bottom: 22px; font-size: clamp(42px, 6.4vw, 76px); font-weight: 800; }
+    h1 .accent { color: var(--coral-dark); }
+    h2 { margin-bottom: 17px; font-size: clamp(32px, 4.3vw, 49px); font-weight: 800; }
+    h3 { font-size: 19px; font-weight: 800; }
+    .lead { max-width: 510px; margin-bottom: 30px; color: var(--muted); font-size: clamp(16px, 1.55vw, 18px); line-height: 1.75; }
+    .hero { position: relative; overflow: hidden; padding: clamp(62px, 9vw, 112px) 0 100px; }
+    .hero::before { content: ""; position: absolute; width: 490px; height: 490px; border: 1px solid var(--line); border-radius: 50%; right: -260px; top: 20px; box-shadow: 0 0 0 48px color-mix(in srgb, var(--coral) 4%, transparent), 0 0 0 96px color-mix(in srgb, var(--coral) 3%, transparent); pointer-events: none; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(42px, 7vw, 84px); position: relative; }
+    .hero-copy { position: relative; z-index: 1; }
+    .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+    .micro-note { display: flex; align-items: center; gap: 8px; margin-top: 19px; color: var(--muted); font-size: 12px; font-weight: 600; }
+    .micro-note svg { width: 15px; height: 15px; color: var(--coral-dark); }
+    .hero-art { min-width: 0; position: relative; padding: 20px 10px 20px 0; }
+    .orbit { position: absolute; inset: 3% -3% 2% 2%; border: 1px dashed color-mix(in srgb, var(--coral) 50%, transparent); border-radius: 48% 52% 43% 57% / 52% 40% 60% 48%; transform: rotate(-9deg); }
+    .spark { position: absolute; color: var(--coral); font-size: 26px; line-height: 1; }
+    .spark.one { top: 3%; right: 7%; transform: rotate(12deg); }
+    .spark.two { bottom: 1%; left: 0; font-size: 19px; }
+    .demo-window { position: relative; z-index: 1; padding: 17px; border: 1px solid var(--line); border-radius: 27px; background: var(--surface); box-shadow: var(--shadow); transform: rotate(1.2deg); }
+    .window-bar { display: flex; justify-content: space-between; align-items: center; padding: 0 3px 14px; }
+    .window-dots { display: flex; gap: 5px; }
+    .window-dots i { display: block; width: 7px; height: 7px; border-radius: 50%; background: var(--surface-2); }
+    .window-label { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .04em; }
+    .window-label svg { width: 13px; height: 13px; color: var(--coral-dark); }
+    .video-frame { position: relative; overflow: hidden; height: 170px; border-radius: 17px; background: #b8aeb0; }
+    .video-frame::before { content: ""; position: absolute; inset: 0; background: linear-gradient(140deg, rgba(37, 37, 80, .1), rgba(37, 37, 80, .55)); }
+    .scene-sun { position: absolute; width: 85px; height: 85px; border-radius: 50%; background: #ffc0a6; top: 22px; right: 24px; opacity: .9; }
+    .scene-building { position: absolute; bottom: 0; left: 10%; width: 34%; height: 70%; background: #5e5878; clip-path: polygon(0 20%, 72% 0, 100% 100%, 0 100%); }
+    .scene-building::after { content: ""; position: absolute; inset: 22% 12%; background: repeating-linear-gradient(90deg, transparent 0 15px, rgba(255, 213, 181, .55) 15px 19px), repeating-linear-gradient(0deg, transparent 0 17px, rgba(255, 213, 181, .4) 17px 20px); }
+    .scene-person { position: absolute; bottom: -7px; left: 56%; width: 54px; height: 125px; background: #292747; border-radius: 28px 28px 6px 6px; transform: rotate(5deg); }
+    .scene-person::before { content: ""; position: absolute; width: 43px; height: 43px; border-radius: 50%; background: #e0a38c; top: -31px; left: 4px; }
+    .scene-person::after { content: ""; position: absolute; height: 44px; width: 100px; background: #3b365b; transform: rotate(-30deg); left: -28px; bottom: 20px; border-radius: 30px; }
+    .play-button { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 47px; height: 47px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; background: rgba(255,255,255,.2); backdrop-filter: blur(6px); color: #fff; }
+    .play-button svg { width: 17px; height: 17px; margin-left: 2px; }
+    .subtitle { position: absolute; bottom: 14px; left: 10px; right: 10px; text-align: center; color: white; font-family: "Noto Sans KR", sans-serif; font-size: clamp(14px, 1.6vw, 18px); font-weight: 600; text-shadow: 0 2px 6px rgba(0,0,0,.7); }
+    .subtitle .target-word { position: relative; display: inline-block; color: #ffb1a3; border-bottom: 2px solid var(--coral); cursor: help; outline-offset: 4px; }
+    .subtitle .target-word:focus-visible { outline: 2px solid #fff; border-radius: 3px; }
+    .demo-lower { display: grid; grid-template-columns: 1fr 175px; gap: 11px; margin-top: 13px; align-items: stretch; }
+    .word-card { min-width: 0; padding: 13px 14px; border: 1px solid var(--line); border-radius: 15px; background: var(--bg); opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .2s ease, transform .2s ease, visibility .2s; }
+    .demo-window.tip-open .word-card { opacity: 1; visibility: visible; transform: translateY(0); }
+    .word-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .word-kr { font-family: "Noto Sans KR", sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -.04em; }
+    .word-pos { color: var(--coral-dark); font-size: 10px; font-weight: 800; }
+    .word-translation { margin: 2px 0 7px; font-size: 13px; font-weight: 800; }
+    .word-breakdown { color: var(--muted); font-size: 10px; line-height: 1.65; }
+    .word-breakdown b { color: var(--ink); font-family: "Noto Sans KR", sans-serif; }
+    .save-demo { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 13px; border-radius: 15px; background: var(--coral-soft); }
+    .save-demo span { color: var(--muted); font-size: 10px; font-weight: 700; line-height: 1.4; }
+    .save-button { display: inline-flex; align-items: center; gap: 6px; padding: 8px 11px; border: 0; border-radius: 999px; background: var(--coral); color: #2c2342; font-size: 10px; font-weight: 800; cursor: pointer; transition: transform .2s, background .2s; }
+    .save-button:hover { transform: translateY(-2px); }
+    .save-button.saved { background: var(--indigo-2); color: var(--surface); }
+    .save-button svg { width: 12px; height: 12px; }
+    .demo-hint { display: flex; justify-content: center; align-items: center; gap: 7px; margin: 13px 0 0; color: var(--muted); font-size: 10px; font-weight: 600; }
+    .demo-hint svg { width: 13px; height: 13px; color: var(--coral-dark); }
+    .floating-note { position: absolute; z-index: 2; right: -28px; bottom: -24px; display: flex; align-items: center; gap: 10px; max-width: 190px; padding: 12px 15px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow-sm); transform: rotate(-4deg); }
+    .floating-note .note-icon { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 10px; background: var(--coral-soft); color: var(--coral-dark); }
+    .floating-note svg { width: 16px; height: 16px; }
+    .floating-note strong { display: block; font-size: 11px; }
+    .floating-note small { display: block; color: var(--muted); font-size: 9px; }
+    section { padding: 96px 0; }
+    .section-head { max-width: 620px; margin-bottom: 42px; }
+    .section-head.center { margin-inline: auto; text-align: center; }
+    .section-head.center .eyebrow { justify-content: center; }
+    .section-head p:last-child { margin-bottom: 0; color: var(--muted); font-size: 16px; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .step-card { position: relative; min-height: 245px; padding: 27px 26px 25px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); overflow: hidden; transition: transform .25s, box-shadow .25s; }
+    .step-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-sm); }
+    .step-num { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; margin-bottom: 27px; border-radius: 11px; background: var(--coral-soft); color: var(--coral-dark); font-size: 12px; font-weight: 800; }
+    .step-card h3 { margin-bottom: 10px; }
+    .step-card p { max-width: 280px; margin-bottom: 0; color: var(--muted); font-size: 13px; }
+    .step-illustration { position: absolute; right: 23px; bottom: 22px; width: 76px; height: 58px; color: var(--coral); opacity: .9; }
+    .step-illustration svg { width: 100%; height: 100%; }
+    .features-section { background: var(--surface-2); }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .feature-card { min-height: 210px; padding: 24px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); transition: transform .25s, border-color .25s; }
+    .feature-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--coral) 55%, var(--line)); }
+    .feature-icon { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 20px; border-radius: 14px; background: var(--coral-soft); color: var(--coral-dark); }
+    .feature-icon svg { width: 20px; height: 20px; }
+    .feature-card h3 { margin-bottom: 8px; font-size: 16px; letter-spacing: -.035em; }
+    .feature-card p { margin-bottom: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .morph-example { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 14px; font-family: "Noto Sans KR", sans-serif; font-size: 12px; font-weight: 700; }
+    .morph-example span { padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+    .morph-example b { color: var(--coral-dark); font-size: 11px; }
+    .works { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 70px; }
+    .works-copy p { max-width: 470px; color: var(--muted); }
+    .platform-list { display: grid; gap: 12px; }
+    .platform-item { display: flex; align-items: center; gap: 16px; padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+    .platform-icon { width: 45px; height: 45px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 14px; background: var(--surface-2); }
+    .platform-icon svg { width: 22px; height: 22px; }
+    .platform-item strong { display: block; font-size: 14px; }
+    .platform-item small { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; }
+    .platform-check { margin-left: auto; color: var(--coral-dark); }
+    .platform-check svg { width: 19px; height: 19px; }
+    .privacy-band { position: relative; overflow: hidden; padding: 58px; border-radius: var(--radius-xl); background: var(--indigo-2); color: var(--surface); }
+    [data-theme="dark"] .privacy-band { background: #303054; }
+    .privacy-band::after { content: ""; position: absolute; width: 250px; height: 250px; right: -80px; top: -100px; border: 1px solid rgba(255,255,255,.18); border-radius: 50%; box-shadow: 0 0 0 34px rgba(255,255,255,.04), 0 0 0 68px rgba(255,255,255,.035); }
+    .privacy-layout { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 220px; gap: 40px; align-items: center; }
+    .privacy-band .eyebrow { color: #ffb4a8; }
+    .privacy-band h2 { max-width: 670px; margin-bottom: 14px; }
+    .privacy-band p { max-width: 620px; margin-bottom: 0; color: rgba(255,255,255,.72); }
+    .privacy-stamp { display: grid; place-items: center; width: 170px; height: 170px; margin: auto; border: 1px solid rgba(255,255,255,.3); border-radius: 50%; transform: rotate(8deg); }
+    .privacy-stamp-inner { display: grid; place-items: center; width: 134px; height: 134px; border: 1px dashed rgba(255,255,255,.5); border-radius: 50%; text-align: center; color: #ffb4a8; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .privacy-stamp svg { width: 34px; height: 34px; margin-bottom: 5px; }
+    .audience { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 60px; }
+    .audience-copy p { max-width: 460px; color: var(--muted); }
+    .level-card { padding: 26px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-sm); }
+    .level-head { display: flex; justify-content: space-between; gap: 15px; margin-bottom: 20px; }
+    .level-head strong { font-size: 13px; }
+    .level-head span { color: var(--muted); font-size: 11px; }
+    .level-line { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 17px; }
+    .level-line i { height: 7px; border-radius: 99px; background: var(--surface-2); }
+    .level-line i:nth-child(1) { background: var(--coral); }
+    .level-line i:nth-child(2) { background: color-mix(in srgb, var(--coral) 55%, var(--surface-2)); }
+    .level-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .level-tags span { padding: 8px 11px; border-radius: 999px; background: var(--bg); color: var(--muted); font-size: 11px; font-weight: 700; }
+    .faq-section { background: var(--surface-2); }
+    .faq-layout { display: grid; grid-template-columns: .75fr 1.25fr; gap: 70px; align-items: start; }
+    .faq-intro p { color: var(--muted); }
+    .faq-list { border-top: 1px solid var(--line); }
+    details { border-bottom: 1px solid var(--line); }
+    summary { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 2px; cursor: pointer; list-style: none; font-size: 14px; font-weight: 800; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; display: grid; place-items: center; width: 27px; height: 27px; flex: 0 0 auto; border-radius: 50%; background: var(--surface); color: var(--coral-dark); font-size: 19px; font-weight: 500; transition: transform .2s; }
+    details[open] summary::after { content: "−"; transform: rotate(180deg); }
+    details p { max-width: 620px; margin: -4px 42px 19px 2px; color: var(--muted); font-size: 13px; }
+    .final-cta { padding: 95px 0; text-align: center; }
+    .final-cta h2 { max-width: 690px; margin-inline: auto; }
+    .final-cta p { max-width: 480px; margin: 0 auto 25px; color: var(--muted); }
+    .final-cta .button { margin-bottom: 12px; }
+    .final-cta small { display: block; color: var(--muted); font-size: 11px; }
+    footer { padding: 37px 0 28px; border-top: 1px solid var(--line); }
+    .footer-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 35px; padding-bottom: 28px; }
+    .footer-brand p { max-width: 250px; margin: 10px 0 0; color: var(--muted); font-size: 11px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 14px 26px; color: var(--muted); font-size: 11px; font-weight: 700; }
+    .footer-links a:hover { color: var(--coral-dark); }
+    .thanks { max-width: 800px; padding: 17px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .thanks strong { display: block; margin-bottom: 5px; font-size: 11px; }
+    .thanks p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
+    .legal-note { max-width: 850px; margin: 14px 0 18px; color: var(--muted); font-size: 10px; line-height: 1.7; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 10px; }
+    .footer-bottom a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+    .toast { position: fixed; z-index: 80; left: 50%; bottom: 24px; width: max-content; max-width: calc(100% - 32px); padding: 13px 17px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transform: translate(-50%, 18px); transition: opacity .25s, transform .25s; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    dialog { width: min(460px, calc(100% - 30px)); padding: 0; border: 1px solid var(--line); border-radius: 24px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+    dialog::backdrop { background: rgba(20, 20, 42, .55); backdrop-filter: blur(5px); }
+    .dialog-inner { padding: 29px; }
+    .dialog-close { float: right; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--bg); cursor: pointer; }
+    .dialog-close svg { width: 16px; height: 16px; }
+    .dialog-inner h3 { margin: 14px 36px 10px 0; font-size: 24px; }
+    .dialog-inner p, .dialog-inner li { color: var(--muted); font-size: 13px; }
+    .dialog-inner ul { padding-left: 18px; }
+    .dialog-inner .button { margin-top: 8px; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    :focus-visible { outline: 3px solid color-mix(in srgb, var(--coral) 75%, transparent); outline-offset: 3px; }
+    /* Mobile-first layout: a single-column reading flow is the default. */
+    .container { width: calc(100% - 36px); }
+    .nav { min-height: 68px; }
+    .nav-links { position: absolute; display: none; left: 18px; right: 18px; top: 67px; padding: 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); flex-direction: column; align-items: stretch; gap: 0; font-size: 13px; }
+    .nav-links.open { display: flex; }
+    .nav-links a { padding: 11px 8px; }
+    .nav-actions .button { display: none; }
+    .menu-button { display: grid; }
+    .hero { padding: 58px 0 78px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 43px; }
+    h1 { font-size: clamp(43px, 11vw, 64px); }
+    .hero-art { width: min(100%, 510px); margin-inline: auto; padding: 10px 0 15px; }
+    section { padding: 73px 0; }
+    .steps { grid-template-columns: 1fr; gap: 11px; }
+    .step-card { min-height: 205px; }
+    .feature-grid { grid-template-columns: 1fr; gap: 10px; }
+    .feature-card { min-height: auto; padding: 20px; }
+    .works, .audience, .faq-layout { grid-template-columns: 1fr; gap: 32px; }
+    .privacy-band { padding: 36px 28px; }
+    .privacy-layout { grid-template-columns: 1fr; gap: 25px; }
+    .privacy-stamp { width: 125px; height: 125px; margin: 0; }
+    .privacy-stamp-inner { width: 100px; height: 100px; font-size: 8px; }
+    .privacy-stamp svg { width: 25px; height: 25px; }
+    .footer-top { flex-direction: column; }
+    .footer-bottom { flex-direction: column; gap: 7px; }
+    @media (min-width: 701px) {
+      .container { width: min(var(--max), calc(100% - 44px)); }
+      .nav { min-height: 76px; }
+      .nav-links { position: static; display: flex; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; flex-direction: row; align-items: center; gap: clamp(16px, 2.5vw, 32px); font-size: 13px; }
+      .nav-links a { padding: 0; }
+      .nav-actions .button { display: inline-flex; }
+      .menu-button { display: none; }
+      .hero { padding: clamp(62px, 9vw, 112px) 0 100px; }
+      .hero-grid { grid-template-columns: 1fr 1fr; gap: clamp(42px, 7vw, 84px); }
+      h1 { font-size: clamp(42px, 6.4vw, 76px); }
+      .hero-art { width: auto; margin: 0; padding: 20px 10px 20px 0; }
+      section { padding: 96px 0; }
+      .steps { grid-template-columns: repeat(3, 1fr); gap: 17px; }
+      .step-card { min-height: 245px; }
+      .feature-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .feature-card { min-height: 210px; padding: 24px; }
+      .works { grid-template-columns: 1fr 1fr; gap: 70px; }
+      .audience { grid-template-columns: .9fr 1.1fr; gap: 60px; }
+      .faq-layout { grid-template-columns: .75fr 1.25fr; gap: 70px; }
+      .privacy-band { padding: 58px; }
+      .privacy-layout { grid-template-columns: 1fr 220px; gap: 40px; }
+      .privacy-stamp { width: 170px; height: 170px; margin: auto; }
+      .privacy-stamp-inner { width: 134px; height: 134px; font-size: 10px; }
+      .privacy-stamp svg { width: 34px; height: 34px; }
+      .footer-top { flex-direction: row; }
+      .footer-bottom { flex-direction: row; gap: 20px; }
+    }
+    @media (max-width: 900px) {
+      .nav-links { gap: 14px; font-size: 11px; }
+      .hero-grid { gap: 32px; }
+      .floating-note { right: -5px; }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .works { gap: 38px; }
+      .faq-layout { gap: 38px; }
+    }
+    @media (max-width: 700px) {
+      .container { width: min(100% - 36px, var(--max)); }
+      .nav { min-height: 68px; }
+      .nav-links { position: absolute; display: none; left: 18px; right: 18px; top: 67px; padding: 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); flex-direction: column; align-items: stretch; gap: 0; font-size: 13px; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 11px 8px; }
+      .nav-actions .button { display: none; }
+      .menu-button { display: grid; }
+      .hero { padding: 58px 0 78px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 43px; }
+      h1 { max-width: 550px; font-size: clamp(43px, 11vw, 64px); }
+      .lead { max-width: 560px; }
+      .hero-art { width: min(100%, 510px); margin-inline: auto; padding: 10px 0 15px; }
+      .demo-window { transform: rotate(.5deg); }
+      .floating-note { right: -4px; bottom: -19px; }
+      section { padding: 73px 0; }
+      .steps { grid-template-columns: 1fr; gap: 11px; }
+      .step-card { min-height: 205px; }
+      .step-num { margin-bottom: 19px; }
+      .feature-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .feature-card { min-height: 205px; padding: 18px; }
+      .feature-icon { margin-bottom: 16px; }
+      .works, .audience, .faq-layout { grid-template-columns: 1fr; gap: 32px; }
+      .privacy-band { padding: 36px 28px; }
+      .privacy-layout { grid-template-columns: 1fr; gap: 25px; }
+      .privacy-stamp { width: 125px; height: 125px; margin: 0; }
+      .privacy-stamp-inner { width: 100px; height: 100px; font-size: 8px; }
+      .privacy-stamp svg { width: 25px; height: 25px; }
+      .level-card { padding: 21px; }
+      .faq-layout { gap: 18px; }
+      .footer-top { flex-direction: column; }
+      .footer-bottom { flex-direction: column; gap: 7px; }
+    }
+    @media (max-width: 420px) {
+      .container { width: calc(100% - 30px); }
+      .hero-cta { align-items: stretch; flex-direction: column; }
+      .hero-cta .button { width: 100%; }
+      .micro-note { justify-content: center; }
+      .demo-window { padding: 11px; border-radius: 22px; }
+      .video-frame { height: 145px; }
+      .demo-lower { grid-template-columns: 1fr; }
+      .save-demo { flex-direction: row; align-items: center; gap: 12px; }
+      .save-demo span { max-width: 135px; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .feature-card { min-height: auto; }
+      .feature-card p { max-width: 300px; }
+      .floating-note { right: 0; max-width: 170px; }
+      .footer-links { gap: 13px 18px; }
+    }
+    .install-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 14px; }
+    .waitlist { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 520px; margin: 26px auto 10px; }
+    .waitlist input { flex: 1 1 240px; min-height: 54px; padding: 0 20px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: 600 14px "Manrope", system-ui, sans-serif; }
+    .waitlist input:focus { outline: none; border-color: var(--coral); box-shadow: 0 0 0 3px color-mix(in srgb, var(--coral) 22%, transparent); }
+    .waitlist-note { color: var(--muted); font-size: 12px; }
+    .install-steps { margin: 6px 0 14px; padding-left: 20px; }
+    .install-steps li { margin-bottom: 6px; }
+    .install-steps code { padding: 1px 6px; border-radius: 6px; background: var(--surface-2); font-size: 12px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Tomika Korea — на главную"><span>Tomika</span><i class="brand-mark" aria-hidden="true"></i></a>
+      <nav class="nav-links" id="main-nav" aria-label="Главная навигация">
+        <a href="#how">Как это работает</a>
+        <a href="#features">Возможности</a>
+        <a href="#where">Где работает</a>
+        <a href="#faq">Вопросы</a>
+        <a href="/pricing">Тарифы</a>
+        <a href="/login">Войти</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Включить тёмную тему" title="Сменить тему">
+          <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.8 8.8 0 1 0 20.2 15.1Z"/></svg>
+        </button>
+        <a class="button small" href="#install" data-install>Установить <span aria-hidden="true">↗</span></a>
+        <button class="menu-button" id="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Корейский становится понятнее</p>
+          <h1 id="hero-title">Смотри любимое.<br>Лови <span class="accent">каждое слово.</span></h1>
+          <p class="lead">Tomika помогает разбирать корейский прямо в субтитрах и на страницах. Наведи курсор, пойми смысл и забери удачную фразу в свою коллекцию.</p>
+          <div class="hero-cta">
+            <a class="button" href="#install" data-install>
+              Установить для Chrome
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+            <a class="button secondary" href="#how">Посмотреть, как работает</a>
+          </div>
+          <div class="micro-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>
+            Бесплатно · без регистрации · хранение в браузере
+          </div>
+        </div>
+
+        <div class="hero-art" aria-label="Интерактивная демонстрация разбора корейского слова">
+          <div class="orbit" aria-hidden="true"></div><span class="spark one" aria-hidden="true">✳</span><span class="spark two" aria-hidden="true">✦</span>
+          <div class="demo-window">
+            <div class="window-bar">
+              <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="window-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z"/></svg> TOMIKA PLAYER · DEMO</div>
+            </div>
+            <div class="video-frame" aria-label="Иллюстрация кадра из вымышленного видео">
+              <div class="scene-sun"></div><div class="scene-building"></div><div class="scene-person"></div>
+              <div class="play-button" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m8 5 12 7-12 7V5Z"/></svg></div>
+              <div class="subtitle" lang="ko">오늘은 <span class="target-word" id="demo-word" tabindex="0" aria-describedby="word-tooltip">정말</span> 행복해요.</div>
+            </div>
+            <div class="demo-lower">
+              <div class="word-card" id="word-tooltip" role="tooltip">
+                <div class="word-top"><span class="word-kr" lang="ko">정말</span><span class="word-pos">НАРЕЧИЕ</span></div>
+                <div class="word-translation">действительно, очень</div>
+                <div class="word-breakdown">정말 — цельное наречие<br>усиливает значение следующего слова</div>
+              </div>
+              <div class="save-demo">
+                <span>Сохрани фразу — повторишь её позже</span>
+                <button class="save-button" id="save-demo" type="button" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4V4Z"/></svg>
+                  <span>Сохранить</span>
+                </button>
+              </div>
+            </div>
+            <p class="demo-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18v-6m0-4h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z"/></svg> Наведи на выделенное слово или перейди к нему клавишей Tab</p>
+          </div>
+          <div class="floating-note" aria-hidden="true">
+            <span class="note-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 9h8M8 12h5"/></svg></span>
+            <span><strong>Фраза сохранена</strong><small>Увидимся на повторении</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head center reveal">
+          <p class="eyebrow">Никакой зубрёжки вслепую</p>
+          <h2 id="how-title">Три шага — и слово уже твоё</h2>
+          <p>Оставайся в контексте истории, а Tomika аккуратно поможет разобрать незнакомое.</p>
+        </div>
+        <div class="steps">
+          <article class="step-card reveal">
+            <span class="step-num">01</span><h3>Наведи</h3>
+            <p>Встретил незнакомое слово в субтитрах или тексте? Наведи на него — появится перевод и разбор.</p>
+            <div class="step-illustration" aria-hidden="true"><svg viewBox="0 0 90 65" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 13h49M11 25h34M11 37h55" stroke-linecap="round"/><path d="m55 44 6 15 4-7 7 3-17-11Z" fill="var(--coral-soft)"/><circle cx="61" cy="31" r="17" stroke-dasharray="3 4"/></svg></div>
+          </article>
+          <article class="step-card reveal">
+            <span class="step-num">02</span><h3>Сохрани</h3>
+            <p>Добавь целое предложение в карточки. Слово останется рядом с контекстом, а не в отрыве от него.</p>
+            <div class="step-illustration" aria-hidden="true"><svg viewBox="0 0 90 65" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 7h42v52l-21-12-21 12V7Z" fill="var(--coral-soft)"/><path d="M35 21h20M35 30h20" stroke-linecap="round"/><path d="m39 42 5 5 9-10" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </article>
+          <article class="step-card reveal">
+            <span class="step-num">03</span><h3>Повтори</h3>
+            <p>Возвращайся к словам в подходящий момент. Интервальные повторения помогают не забыть выученное.</p>
+            <div class="step-illustration" aria-hidden="true"><svg viewBox="0 0 90 65" fill="none" stroke="currentColor" stroke-width="2"><path d="M68 24a24 24 0 0 0-43-9L18 21M18 21V9m0 12h12M22 42a24 24 0 0 0 43 9l7-6m0 0V57m0-12H60" stroke-linecap="round" stroke-linejoin="round"/><path d="M45 20v14l9 5" stroke-linecap="round"/></svg></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="features-section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Больше, чем переводчик</p>
+          <h2 id="features-title">Слова складываются в систему</h2>
+          <p>Инструменты, которые помогают замечать закономерности, возвращаться к сложному и видеть свой рост.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/><path d="M8 3v6m8-3v6m-4 3v6"/></svg></div>
+            <h3>Разбор по частям</h3><p>Учитывает окончания и частицы: видишь не только перевод, но и то, как слово устроено.</p>
+            <div class="morph-example" lang="ko"><span>먹</span><b>+</b><span>었</span><b>+</b><span>어요</span></div>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM7 9h10M7 13h6"/><path d="m16 16 2 2 3-4"/></svg></div>
+            <h3>Умная подсветка</h3><p>Отмечает предложения, где осталось всего одно незнакомое слово. Ещё немного — и всё понятно.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5h14v14H5zM8 9h8M8 13h5"/><path d="m16 16 2 2 3-3"/></svg></div>
+            <h3>Список знакомых слов</h3><p>Помечай то, что уже знаешь. Так проще отличать новый материал от давно освоенного.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h4"/><path d="m15 2 2 2-2 2"/></svg></div>
+            <h3>Карточки с контекстом</h3><p>В карточке остаётся предложение и ссылка на нужный момент видео — легко переслушать оригинал.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M7 4v6m10-6v6M6 13h12M6 17h8"/><path d="m17 15 2 2-2 2"/></svg></div>
+            <h3>Повторения по FSRS</h3><p>Алгоритм планирует повторения с учётом твоих ответов, чтобы не тратить время на то, что уже помнишь.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM8 8h8M8 12h5"/><path d="M14 16h5m-2-2 2 2-2 2"/></svg></div>
+            <h3>Экспорт в Anki</h3><p>Забирай свои карточки в Anki и продолжай учиться в привычной системе.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5m0 14h17"/><path d="m7 15 4-4 3 2 6-7"/><path d="M16 6h4v4"/></svg></div>
+            <h3>Статистика прогресса</h3><p>Смотри, сколько слов и фраз уже освоено, и замечай свой путь не только по ощущениям.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5zM8 8h8M8 12h3M8 16h5"/><path d="m15 11 2 2 3-3"/></svg></div>
+            <h3>Грамматика вживую</h3><p>Разбирай конструкции прямо в предложениях, а не только по примерам из учебника.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="where" aria-labelledby="where-title">
+      <div class="container works">
+        <div class="works-copy reveal">
+          <p class="eyebrow">Там, где ты читаешь</p>
+          <h2 id="where-title">Твой контент — твой учебник</h2>
+          <p>Смотришь ли ты серию, разбираешь интервью или читаешь корейский блог — не нужно переключаться между вкладками и словарями.</p>
+          <p>Tomika работает с корейским текстом на странице и поддерживает субтитры на популярных видеосервисах.</p>
+        </div>
+        <div class="platform-list reveal">
+          <div class="platform-item">
+            <span class="platform-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9 5 3-5 3V9Z" fill="var(--coral)" stroke="var(--coral)"/></svg></span>
+            <span><strong>YouTube</strong><small>Корейские видео и субтитры</small></span><span class="platform-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span>
+          </div>
+          <div class="platform-item">
+            <span class="platform-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 4v16M18 4v16"/><path d="M6 4h4l4 16h4" stroke="var(--coral)" stroke-width="2.5"/></svg></span>
+            <span><strong>Netflix</strong><small>Сцены, реплики и любимые сериалы</small></span><span class="platform-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span>
+          </div>
+          <div class="platform-item">
+            <span class="platform-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span>
+            <span><strong>Любые сайты</strong><small>Статьи, посты и страницы на корейском</small></span><span class="platform-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="privacy-title">
+      <div class="container">
+        <div class="privacy-band reveal">
+          <div class="privacy-layout">
+            <div>
+              <p class="eyebrow">Твои слова — твои данные</p>
+              <h2 id="privacy-title">Личное обучение. Без лишних аккаунтов.</h2>
+              <p>Регистрация не нужна. Словарь, сохранённые предложения и прогресс остаются в локальном хранилище браузера и не отправляются на сервер Tomika.</p>
+            </div>
+            <div class="privacy-stamp" aria-hidden="true"><div class="privacy-stamp-inner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>LOCAL<br>BY DESIGN</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="audience-title">
+      <div class="container audience">
+        <div class="audience-copy reveal">
+          <p class="eyebrow">На своём уровне</p>
+          <h2 id="audience-title">От первых фраз до тонких оттенков</h2>
+          <p>Если ты уже читаешь хангыль и хочешь перейти от отдельных слов к живой речи — Tomika поможет. А если учишься давно, она сэкономит время на разборе и повторении.</p>
+        </div>
+        <div class="level-card reveal">
+          <div class="level-head"><strong>Точка старта не важна</strong><span>двигайся в своём темпе</span></div>
+          <div class="level-line" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="level-tags"><span>Уже читаю 한글</span><span>Учу базовую грамматику</span><span>Смотрю без перевода</span><span>Расширяю словарь</span><span>Ловлю нюансы речи</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-layout">
+        <div class="faq-intro reveal">
+          <p class="eyebrow">Остались вопросы?</p>
+          <h2 id="faq-title">Давай проясним</h2>
+          <p>Коротко ответили на то, что обычно хочется узнать перед установкой.</p>
+        </div>
+        <div class="faq-list reveal">
+          <details>
+            <summary>Подойдёт ли Tomika, если я только выучил хангыль?</summary>
+            <p>Да. Достаточно уметь читать корейские буквы. Перевод и разбор помогут постепенно привыкнуть к словам, частицам и окончаниям. Для комфортного старта полезно знать основы чтения слогов.</p>
+          </details>
+          <details>
+            <summary>На каких сайтах работает расширение?</summary>
+            <p>Tomika рассчитана на субтитры YouTube и Netflix, а также на корейский текст на обычных веб-страницах. Поведение может отличаться на сайтах с нестандартными плеерами или динамической разметкой.</p>
+          </details>
+          <details>
+            <summary>Можно ли перенести карточки в Anki?</summary>
+            <p>Да, предусмотрен экспорт карточек в формат, совместимый с Anki. Вместе с переводом можно сохранить исходное предложение и контекстную ссылку, если она доступна.</p>
+          </details>
+          <details>
+            <summary>Будет ли Tomika работать на телефоне?</summary>
+            <p>Этот лендинг описывает браузерное расширение для Chrome на компьютере. Мобильная версия и поддержка других браузеров не заявлены.</p>
+          </details>
+          <details>
+            <summary>Сколько это стоит?</summary>
+            <p>Расширение бесплатно: всё, что оно умеет сейчас, работает без подписки и регистрации. Есть необязательные тарифы Pro и Lifetime для тех, кто хочет поддержать проект, — подробнее на странице <a href="/pricing" style="text-decoration: underline">тарифов</a>.</p>
+          </details>
+          <details>
+            <summary>Куда попадают мои слова и предложения?</summary>
+            <p>Сохранённые данные находятся в хранилище браузера на твоём устройстве. Они не отправляются на сервер Tomika. При очистке данных браузера или удалении профиля они могут быть потеряны — при необходимости делай экспорт резервной копии.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta" id="install" aria-labelledby="final-title">
+      <div class="container reveal">
+        <p class="eyebrow">Пусть корейский будет ближе</p>
+        <h2 id="final-title">Следующее знакомое слово может встретиться уже в следующей серии</h2>
+        <p>Сохраняй живые фразы, замечай детали и собирай свой корейский — по одной маленькой находке за раз.</p>
+        <div class="install-actions">
+          <a class="button" href="/static/downloads/tomika-korea-1.8.0-chrome.zip" download data-install>Скачать для Chrome · 1.8.0 <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" href="#install" data-install-help>Как установить</a>
+        </div>
+        <small>Бесплатно. Без аккаунта. Твои карточки остаются у тебя.</small>
+        <form class="waitlist" id="waitlist-form" novalidate>
+          <label class="sr-only" for="waitlist-email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email</label>
+          <input id="waitlist-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="Email — сообщим о выходе в Chrome Web Store">
+          <button class="button secondary" type="submit">Сообщить мне</button>
+        </form>
+        <p class="waitlist-note">Пишем только о публикации в магазине. Отписаться можно ответом на письмо.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="#top"><span>Tomika</span><i class="brand-mark" aria-hidden="true"></i></a>
+          <p>Корейский язык — не по ту сторону экрана, а прямо в нём.</p>
+        </div>
+        <nav class="footer-links" aria-label="Юридическая информация и контакты">
+          <a href="/pricing">Тарифы</a>
+          <a href="/static/privacy.html">Политика конфиденциальности</a>
+          <a href="/static/terms.html">Условия</a>
+          <a href="/static/contacts.html">Контакты</a>
+        </nav>
+      </div>
+      <div class="thanks">
+        <strong>Благодарности</strong>
+        <p>Русские эквиваленты и примеры — 한국어기초사전 (Krdict), Национальный институт корейского языка, CC BY-SA 2.0 KR. Частотность и уровни — «Список лексики для изучающих корейский» НИИК (2003, KOGL Type 1) и открытый словарный список TOPIK (2015), объединённые в combined_korean_vocabulary_list (julienshim, MIT). Повторения — алгоритм FSRS-6 сообщества Open Spaced Repetition. Полный список — в файле THIRD-PARTY-NOTICES.md внутри расширения.</p>
+      </div>
+      <p class="legal-note">Tomika Korea не связан с YouTube, Netflix и другими упомянутыми сервисами. Их названия принадлежат их владельцам.</p>
+      <div class="footer-bottom"><span>© <span id="year">2026</span> Tomika Korea</span><a href="#top">Наверх ↑</a></div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="info-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <button class="dialog-close" id="dialog-close" type="button" aria-label="Закрыть окно"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <p class="eyebrow">Tomika Korea</p>
+      <h3 id="dialog-title">Установка Tomika Korea</h3>
+      <div id="dialog-content"><p>Скачай ZIP и загрузи его на странице <code>chrome://extensions</code>.</p></div>
+      <button class="button small" id="dialog-ok" type="button">Понятно</button>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeButton = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const menuButton = document.getElementById('menu-toggle');
+      const nav = document.getElementById('main-nav');
+      const dialog = document.getElementById('info-dialog');
+      const toast = document.getElementById('toast');
+      let toastTimer;
+
+      const showToast = (message) => {
+        toast.textContent = message;
+        toast.classList.add('show');
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toast.classList.remove('show'), 2600);
+      };
+
+      const setTheme = (theme) => {
+        root.dataset.theme = theme;
+        const dark = theme === 'dark';
+        themeButton.setAttribute('aria-label', dark ? 'Включить светлую тему' : 'Включить тёмную тему');
+        themeIcon.innerHTML = dark
+          ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>'
+          : '<path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.8 8.8 0 1 0 20.2 15.1Z"/>';
+        try { localStorage.setItem('tomika-theme', theme); } catch (_) { /* storage may be unavailable */ }
+      };
+      let initialTheme = 'light';
+      try {
+        const savedTheme = localStorage.getItem('tomika-theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') initialTheme = savedTheme;
+        else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) initialTheme = 'dark';
+      } catch (_) { /* use light theme when storage is unavailable */ }
+      setTheme(initialTheme);
+      themeButton.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+      menuButton.addEventListener('click', () => {
+        const open = nav.classList.toggle('open');
+        menuButton.setAttribute('aria-expanded', String(open));
+        menuButton.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+      });
+      nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Открыть меню');
+      }));
+
+      const demoWord = document.getElementById('demo-word');
+      const demoWindow = document.querySelector('.demo-window');
+      const openWordTip = () => demoWindow.classList.add('tip-open');
+      const closeWordTip = () => {
+        if (!demoWord.matches(':hover') && document.activeElement !== demoWord) demoWindow.classList.remove('tip-open');
+      };
+      demoWord.addEventListener('mouseenter', openWordTip);
+      demoWord.addEventListener('mouseleave', closeWordTip);
+      demoWord.addEventListener('focus', openWordTip);
+      demoWord.addEventListener('blur', closeWordTip);
+      demoWord.addEventListener('click', () => demoWindow.classList.toggle('tip-open'));
+
+      const saveButton = document.getElementById('save-demo');
+      saveButton.addEventListener('click', () => {
+        const saved = saveButton.getAttribute('aria-pressed') !== 'true';
+        saveButton.setAttribute('aria-pressed', String(saved));
+        saveButton.classList.toggle('saved', saved);
+        saveButton.querySelector('span').textContent = saved ? 'Сохранено' : 'Сохранить';
+        saveButton.querySelector('svg').innerHTML = saved
+          ? '<path d="m5 12 4 4L19 6"/>'
+          : '<path d="M6 4h12v17l-6-4-6 4V4Z"/>';
+        showToast(saved ? 'Фраза добавлена в демо-карточки' : 'Фраза убрана из демо-карточек');
+      });
+
+      const openDialog = (title, html) => {
+        document.getElementById('dialog-title').textContent = title;
+        document.getElementById('dialog-content').innerHTML = html;
+        if (typeof dialog.showModal === 'function') dialog.showModal();
+        else showToast(title);
+      };
+      const DOWNLOAD = '/static/downloads/tomika-korea-1.8.0-chrome.zip';
+      const installHelp = '<p>Пока расширения нет в Chrome Web Store, его можно установить вручную — это займёт минуту.</p>'
+        + '<ol class="install-steps"><li>Распакуйте скачанный ZIP в отдельную папку.</li>'
+        + '<li>Откройте <code>chrome://extensions</code> и включите «Режим разработчика».</li>'
+        + '<li>Нажмите «Загрузить распакованное расширение» и выберите эту папку.</li></ol>'
+        + '<p><a class="button small" href="' + DOWNLOAD + '" download>Скачать ZIP · 1.8.0</a></p>';
+      // Download links start the download; the instructions open next to it.
+      document.querySelectorAll('[data-install]').forEach((link) => link.addEventListener('click', (event) => {
+        const href = link.getAttribute('href') || '';
+        if (!href.endsWith('.zip')) { event.preventDefault(); window.location.href = DOWNLOAD; }
+        openDialog('Установка Tomika Korea', installHelp);
+      }));
+      document.querySelectorAll('[data-install-help]').forEach((link) => link.addEventListener('click', (event) => {
+        event.preventDefault();
+        openDialog('Установка Tomika Korea', installHelp);
+      }));
+
+      const waitlistForm = document.getElementById('waitlist-form');
+      waitlistForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const input = document.getElementById('waitlist-email');
+        const button = waitlistForm.querySelector('button');
+        if (!input.checkValidity()) { showToast('Проверь адрес почты'); input.focus(); return; }
+        button.disabled = true;
+        try {
+          const response = await fetch('/api/waitlist', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: input.value.trim(), source: 'landing' })
+          });
+          if (response.status === 201) { showToast('Готово! Напишем, когда Tomika появится в магазине.'); waitlistForm.reset(); }
+          else if (response.status === 429) showToast('Слишком много попыток. Попробуй через минуту.');
+          else if (response.status === 422) showToast('Проверь адрес почты');
+          else showToast('Не получилось сохранить адрес. Попробуй позже.');
+        } catch (_) {
+          showToast('Нет связи с сервером. Попробуй позже.');
+        } finally {
+          button.disabled = false;
+        }
+      });
+      const closeDialog = () => dialog.close();
+      document.getElementById('dialog-close').addEventListener('click', closeDialog);
+      document.getElementById('dialog-ok').addEventListener('click', closeDialog);
+      dialog.addEventListener('click', (event) => { if (event.target === dialog) closeDialog(); });
+
+      const revealItems = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observer = new IntersectionObserver((entries, currentObserver) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              currentObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealItems.forEach((item) => observer.observe(item));
+      } else {
+        revealItems.forEach((item) => item.classList.add('visible'));
+      }
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

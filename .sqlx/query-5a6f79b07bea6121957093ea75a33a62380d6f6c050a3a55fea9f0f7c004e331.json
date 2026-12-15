@@ -1,0 +1,82 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT s.id, s.user_id, s.plan_id, p.name AS plan_name, p.interval AS plan_interval, s.status,\n                  s.current_period_end, s.cancel_at_period_end, s.stripe_subscription_id, s.created_at, s.canceled_at\n           FROM subscriptions s JOIN plans p ON p.id = s.plan_id\n           WHERE s.user_id = $1\n           ORDER BY (s.status IN ('active', 'trialing', 'past_due')) DESC, s.created_at DESC\n           LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "plan_id",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "plan_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "plan_interval",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "status",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "current_period_end",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 7,
+        "name": "cancel_at_period_end",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 8,
+        "name": "stripe_subscription_id",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 9,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 10,
+        "name": "canceled_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true
+    ]
+  },
+  "hash": "5a6f79b07bea6121957093ea75a33a62380d6f6c050a3a55fea9f0f7c004e331"
+}

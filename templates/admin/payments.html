@@ -1,0 +1,27 @@
+{% extends "admin/base.html" %}
+{% block title %}Платежи{% endblock %}
+{% block content %}
+<div class="admin-head">
+  <div><h1>Платежи</h1><p class="muted small">Всего: {{ total }}</p></div>
+  <a class="button small secondary" href="/admin/payments.csv{{ csv_query }}" download>Экспорт CSV</a>
+</div>
+<form class="filters" method="get" action="/admin/payments">
+  <label>Статус<select name="status">
+    <option value="">все</option>
+    {% for s in statuses %}<option value="{{ s.0 }}"{% if status == s.0 %} selected{% endif %}>{{ s.1 }}</option>{% endfor %}
+  </select></label>
+  <button class="button small secondary" type="submit">Применить</button>
+</form>
+<div class="table-card">
+<table class="data-table">
+  <thead><tr><th>Дата</th><th>Пользователь</th><th>Тариф</th><th class="num">Сумма</th><th>Статус</th><th>Счёт Stripe</th></tr></thead>
+  <tbody>
+  {% for p in rows %}
+    <tr><td>{{ p.date }}</td><td>{{ p.email }}</td><td>{{ p.plan }}</td><td class="num">{{ p.amount }}</td><td><span class="badge {{ p.class }}">{{ p.status }}</span></td><td><small class="muted">{{ p.stripe_id }}</small></td></tr>
+  {% endfor %}
+  {% if rows.is_empty() %}<tr><td colspan="6"><p class="empty">Платежей нет.</p></td></tr>{% endif %}
+  </tbody>
+</table>
+</div>
+{% include "admin/pager.html" %}
+{% endblock %}

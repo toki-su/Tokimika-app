@@ -1,0 +1,63 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT u.id, u.email, u.role, u.created_at, u.blocked_at,\n                  s.plan_name AS \"plan_name?\", s.status AS \"subscription_status?\"\n           FROM users u\n           LEFT JOIN LATERAL (\n               SELECT p.name AS plan_name, s.status, s.plan_id\n               FROM subscriptions s JOIN plans p ON p.id = s.plan_id\n               WHERE s.user_id = u.id\n               ORDER BY (s.status IN ('active', 'trialing', 'past_due')) DESC, s.created_at DESC\n               LIMIT 1\n           ) s ON true\n           WHERE ($1::text IS NULL OR u.email LIKE $1)\n             AND ($2::text IS NULL OR u.role = $2)\n             AND ($3::text IS NULL OR ($3 = 'blocked' AND u.blocked_at IS NOT NULL) OR ($3 = 'active' AND u.blocked_at IS NULL))\n             AND ($4::text IS NULL OR ($4 = 'free' AND (s.plan_id IS NULL OR s.status NOT IN ('active', 'trialing', 'past_due')))\n                  OR (s.plan_id = $4 AND s.status IN ('active', 'trialing', 'past_due')))\n           ORDER BY u.created_at DESC\n           LIMIT $5 OFFSET $6",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "email",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "role",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 4,
+        "name": "blocked_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 5,
+        "name": "plan_name?",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "subscription_status?",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "d2555d63a61d53869ff07286476e60c02d49637168d093aeb316c17f9b8d5503"
+}
