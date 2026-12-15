@@ -1,4 +1,4 @@
-# Tomika Korea — запуск одной командой (Windows, PowerShell). Нужен Docker Desktop.
+﻿# Tomika Korea — запуск одной командой (Windows, PowerShell). Нужен Docker Desktop.
 #   powershell -ExecutionPolicy Bypass -File .\start.ps1          поднять всё и открыть сайт
 #   powershell -ExecutionPolicy Bypass -File .\start.ps1 stop     остановить
 #   powershell -ExecutionPolicy Bypass -File .\start.ps1 reset    остановить и удалить базу
